@@ -14,7 +14,7 @@ const Person = ({ name, age, isMarried }: Person) => {
   }
 
 //   FOR FORM EVENTS BELOW 
-//   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {}
+//   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {event.preventDefalt()}
   
   return (
     <div>
