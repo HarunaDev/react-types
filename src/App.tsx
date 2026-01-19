@@ -2,6 +2,7 @@ import './App.css'
 import Person from './Person';
 
 const fetchUser = () => ({name: "Pedro", age: 43, isMarried: null})
+// force programmer to write error boundry code which prevents bugs
 const userFetched = fetchUser()
 
 function App() { 
