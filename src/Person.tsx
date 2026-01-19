@@ -1,21 +1,13 @@
-import React, { useState } from "react";
-
-export interface Person {
+import { useContext } from "react";
+import { UserContext } from "./UserContextProvider";
+interface Props {
   name: string;
   age: number;
   isMarried: boolean;
 }
 
-const Person = ({ name, age, isMarried }: Person) => {
-  const [personalBio, setPersonalBio] = useState<string | null>(null)
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setPersonalBio(event?.target.value)
-  }
-
-//   FOR FORM EVENTS BELOW 
-//   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {event.preventDefalt()}
-  
+const User = ({ name, age, isMarried }: Props) => {
+  const {updateUser, users} = useContext(UserContext)
   return (
     <div>
       
@@ -26,11 +18,8 @@ const Person = ({ name, age, isMarried }: Person) => {
 
           
         </>
-
-        <p>{name} Bio: {!personalBio ? "No Bio Available" : personalBio}</p>
-        <input onChange={handleChange} />
     </div>
   );
 };
 
-export default Person;
+export default User;
